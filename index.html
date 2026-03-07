@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="pt-br">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Task Manager</title>
+    <link rel="stylesheet" href="src/styles/index.css" />
+    <script src="src/scripts/index.js" type="module"></script>
+  </head>
+  <body>
+    <div id="notification" class="notification"></div>
+    <!-- Title -->
+    <h1 class="title">Task Manager</h1>
+
+    <!-- Search Bar -->
+    <form class="search-bar-form">
+      <label for="search-bar" class="sr-only">Search tasks</label>
+      <input
+        type="search"
+        placeholder="Search tasks..."
+        id="search-bar"
+        class="search-bar"
+      />
+    </form>
+
+    <!-- Groups & Task List -->
+    <ul id="groups-list"></ul>
+    <span class="line"></span>
+  </body>
+</html>

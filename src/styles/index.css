@@ -42,7 +42,7 @@ h1 {
 
 .notification {
   position: fixed;
-  top: -50px;
+  bottom: -50px;
   left: 50%;
   transform: translateX(-50%);
   width: 90%;
@@ -62,11 +62,23 @@ h1 {
 }
 
 .show {
-  top: 20px;
+  bottom: 20px;
   opacity: 1;
 }
 
 .sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.inactive {
   position: absolute;
   width: 1px;
   height: 1px;
@@ -109,7 +121,8 @@ h1 {
   gap: 0.5rem;
 }
 
-.new-task-btn {
+.new-task-btn,
+.delete-group-btn {
   padding: 4px 10px;
   background: none;
   border-radius: 0.75rem;
@@ -133,7 +146,7 @@ h1 {
   margin-left: 10px;
 }
 
-.group-btn {
+.group-name-btn {
   background: none;
   border: none;
   font-size: var(--font-size-lg);
@@ -222,4 +235,13 @@ h1 {
       color: var(--trd-color);
     }
   }
+}
+
+.no-tasks {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+  text-align: center;
 }

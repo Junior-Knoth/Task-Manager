@@ -133,7 +133,6 @@ function getTaskHTML(task) {
         <h3 class="task-title">${task.title}</h3>
         <p class="task-description">${task.description}</p>
         <span class="task-btns">
-          <button class="task-btn">Edit</button>
           <button class="task-btn delete-task-btn">Delete</button>
         </span>
       </li>`;
@@ -154,24 +153,57 @@ function registerEventListeners() {
       deleteTask(taskId);
     }
   });
+
+  const searchForm = document.getElementById("search-bar-form");
+
+  searchForm.addEventListener("submit", (e) => {
+    e.preventDefault();
+  });
+
+  searchForm.addEventListener("input", () => {
+    render();
+  });
 }
 
 function generateHTML() {
   return groups.map((group) => {
     const groupTasks = tasks.filter((task) => task.groupId === group.id);
 
-    const tasksHTML = groupTasks.map((task) => getTaskHTML(task)).join("");
+    const tasksHTML = groupTasks
+      .filter((task) => {
+        const searchValue = document
+          .getElementById("search-bar")
+          .value.toLowerCase();
+        return (
+          task.title.toLowerCase().includes(searchValue) ||
+          task.description.toLowerCase().includes(searchValue)
+        );
+      })
+      .map((task) => getTaskHTML(task))
+      .join("");
 
-    return `<li class="group-item" data-id="${group.id}">
+    return tasksHTML
+      ? `<li class="group-item" data-id="${group.id}">
     <span class="group-container">
-      <button class="group-btn">${group.name}</button>
+      <button class="group-name-btn">${group.name}</button>
+      <input class="inactive group-name-input" value="${group.name}" placeholder="new Group name"/>
       <button class="new-task-btn">+ New task</button>
       <span class="line"></span>
+      <button class="delete-group-btn">Delete Group</button>
     </span>
     <ul class="tasks-list">
       ${tasksHTML}
     </ul>
-  </li>`;
+  </li>`
+      : `
+      <li class="group-item" data-id="${group.id}">
+        <span class="group-container">
+          <button class="group-btn">${group.name}</button>
+          <button class="new-task-btn">+ New task</button>
+          <span class="line"></span>
+        </span>
+        <p class="no-tasks">No tasks found</p>
+      <ul class="tasks-list">`;
   });
 }
 
